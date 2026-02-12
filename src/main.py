@@ -22,7 +22,7 @@ while ret:
     results[frame_num] = {}
     ret, frame = cap.read()
 
-    if ret and frame_num < 10:
+    if ret:
 
         # detect cars
         car_detections = coco_model(frame, classes=[2, 3, 5, 7])[0]  # classes for car, motorcycle, bus, truck
@@ -65,8 +65,6 @@ while ret:
                                                                 'bbox_score': conf,
                                                                 'text_score': license_plate_text_score}}
                 
-    else:
-        break
 
 # write results to csv
 write_csv(results, './artifacts/results.csv')
